@@ -1,0 +1,22 @@
+# Example envguard configuration. Every setting is optional.
+# Put this file in your project root (or use [tool.envguard.check] and
+# [tool.envguard.scan] in pyproject.toml instead).
+
+[check]
+env_file = ".env"
+example_file = ".env.example"
+# Variables that may stay empty.
+allow_empty = ["SENTRY_DSN"]
+# Do not warn about variables that are missing from the template.
+allow_extra = false
+# Fail on warnings too (useful in CI).
+strict = false
+
+[scan]
+paths = ["."]
+# Added to the built-in excludes (.git, node_modules, .venv, dist, build, ...).
+exclude = ["tests/fixtures", "*.snap"]
+# Turn off rules that are noisy for your project. See: envguard scan --list-rules
+ignore_rules = ["jwt"]
+max_file_size_kb = 1024
+strict = false
