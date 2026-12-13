@@ -39,13 +39,15 @@ envguard finds these problems in one command, explains each one in plain languag
 You need Python 3.10 or newer. The recommended way is [pipx](https://pipx.pypa.io), which installs the `envguard` command in its own isolated environment:
 
 ```bash
-pipx install envguard-cli
+pipx install envguard-scanner
 ```
+
+The package on PyPI is called `envguard-scanner` (the name `envguard-cli` is too close to an existing project there); the command it installs is `envguard`.
 
 Or with pip:
 
 ```bash
-pip install envguard-cli
+pip install envguard-scanner
 ```
 
 To install the development version from a copy of this repository instead, run `pip install .` in its folder.
@@ -264,7 +266,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install envguard-cli
+      - run: pip install envguard-scanner
       - run: envguard scan
       # Optional: validate a template-generated env file in CI
       # - run: envguard check --env .env.ci --example .env.example --strict
