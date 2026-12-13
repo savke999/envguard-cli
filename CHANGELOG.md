@@ -24,5 +24,5 @@ All notable changes to this project are documented here. The format follows
 - Zero runtime dependencies; Python 3.10+ on Windows, Linux and macOS.
 - `.pre-commit-hooks.yaml`, so envguard can be used as a hook in the
   [pre-commit](https://pre-commit.com) framework (`id: envguard`).
-- Published on PyPI as `envguard-cli` (`pipx install envguard-cli`); releases are
+- Published on PyPI as `envguard-scanner` (`pipx install envguard-scanner`); releases are
   built and uploaded by GitHub Actions with Trusted Publishing (no stored tokens).

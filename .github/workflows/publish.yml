@@ -1,6 +1,6 @@
 name: publish
 
-# Publishes envguard-cli to PyPI when a GitHub release is published.
+# Publishes envguard-cli (PyPI package "envguard-scanner") to PyPI when a GitHub release is published.
 # Uses PyPI Trusted Publishing (OpenID Connect): no API token or password is
 # stored in this repository. The PyPI project must trust this repository,
 # this workflow file (publish.yml) and the "pypi" environment.
@@ -55,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/envguard-cli/
+      url: https://pypi.org/project/envguard-scanner/
     permissions:
       id-token: write   # required for Trusted Publishing
     steps:
