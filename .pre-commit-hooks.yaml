@@ -1,0 +1,13 @@
+# Hook definition for the pre-commit framework (https://pre-commit.com).
+# Usage: see "Using the pre-commit framework" in README.md.
+- id: envguard
+  name: envguard (block secrets and .env files)
+  description: Scan the staged changes for exposed secrets and committed local .env files.
+  entry: envguard scan --staged --hook
+  language: python
+  # envguard reads the staged (index) content itself, so pre-commit does not
+  # need to pass file names; it also checks for staged .env files.
+  pass_filenames: false
+  always_run: true
+  stages: [pre-commit]
+  minimum_pre_commit_version: "3.2.0"

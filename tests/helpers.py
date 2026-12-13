@@ -86,8 +86,12 @@ def fake_password() -> str:
 
 
 def _remove_readonly(func, path, _info):  # type: ignore[no-untyped-def]
-    os.chmod(path, stat.S_IWRITE)
-    func(path)
+    try:
+        os.chmod(path, stat.S_IWRITE)
+        func(path)
+    except FileNotFoundError:
+        # Already gone, e.g. a lock file removed by a Git process that was finishing.
+        pass
 
 
 def rmtree(path: Path) -> None:
@@ -129,7 +133,12 @@ class GitTestCase(TempDirTestCase):
             self.skipTest("git is not installed")
         super().setUp()
         empty_config = self.tmp / "empty-gitconfig"
-        empty_config.write_text("", encoding="utf-8")
+        # No background gc/maintenance: a detached 'git maintenance' process can
+        # still be writing to .git while the test directory is being removed.
+        empty_config.write_text(
+            "[gc]\n\tauto = 0\n\tautoDetach = false\n[maintenance]\n\tauto = false\n",
+            encoding="utf-8",
+        )
         env = {
             "GIT_CONFIG_GLOBAL": str(empty_config),
             "GIT_CONFIG_NOSYSTEM": "1",

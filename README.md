@@ -36,14 +36,19 @@ envguard finds these problems in one command, explains each one in plain languag
 
 ## Installation
 
-You need Python 3.10 or newer. envguard is not published on PyPI yet, so install it from a copy of this repository:
+You need Python 3.10 or newer. The recommended way is [pipx](https://pipx.pypa.io), which installs the `envguard` command in its own isolated environment:
 
 ```bash
-cd envguard-cli
-pip install .
+pipx install envguard-cli
 ```
 
-Once it is published, `pip install envguard-cli` will do the same.
+Or with pip:
+
+```bash
+pip install envguard-cli
+```
+
+To install the development version from a copy of this repository instead, run `pip install .` in its folder.
 
 Check that it works:
 
@@ -230,7 +235,21 @@ Safety rules for the hook:
 - If envguard cannot be found when the hook runs, the commit is stopped with instructions instead of silently passing.
 - To skip the check once: `git commit --no-verify` (not recommended).
 
-Already use a hook manager such as pre-commit or Husky? Add `envguard scan --staged --hook` as a step there instead of using `install-hook`.
+### Using the pre-commit framework
+
+If your project uses [pre-commit](https://pre-commit.com), add envguard to `.pre-commit-config.yaml` instead of running `install-hook`:
+
+```yaml
+repos:
+  - repo: https://github.com/savke999/envguard-cli
+    rev: v1.0.0   # use the latest release tag
+    hooks:
+      - id: envguard
+```
+
+Then run `pre-commit install` once. The hook runs `envguard scan --staged`, so it blocks the same things as `install-hook` and reads your `envguard.toml` or `pyproject.toml` settings. pre-commit installs envguard into its own environment, so you do not need to install it separately.
+
+Using another hook manager such as Husky or Lefthook? Add `envguard scan --staged --hook` as a step there.
 
 ## GitHub Actions
 
@@ -241,12 +260,10 @@ jobs:
   envguard:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      # Until envguard-cli is on PyPI, install it from your copy of the repository,
-      # e.g. pip install git+https://github.com/<owner>/envguard-cli
       - run: pip install envguard-cli
       - run: envguard scan
       # Optional: validate a template-generated env file in CI
