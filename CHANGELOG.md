@@ -22,3 +22,7 @@ All notable changes to this project are documented here. The format follows
 - Text output with optional colors, `--json`, `--quiet`, `--verbose`, `--strict`.
 - Configuration via `envguard.toml` or `[tool.envguard]` in `pyproject.toml`.
 - Zero runtime dependencies; Python 3.10+ on Windows, Linux and macOS.
+- `.pre-commit-hooks.yaml`, so envguard can be used as a hook in the
+  [pre-commit](https://pre-commit.com) framework (`id: envguard`).
+- Published on PyPI as `envguard-cli` (`pipx install envguard-cli`); releases are
+  built and uploaded by GitHub Actions with Trusted Publishing (no stored tokens).
