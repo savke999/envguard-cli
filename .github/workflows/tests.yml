@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           python -m pip install .
-          python -m pip show envguard-cli | grep -E '^Requires:[[:space:]]*$'
+          python -m pip show envguard-scanner | grep -E '^Requires:[[:space:]]*$'
           envguard --version
 
       - name: Scan this repository for secrets (dogfooding)

@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "envguard-cli"
+name = "envguard-scanner"
 dynamic = ["version"]
 description = "Validate .env files against .env.example and catch exposed secrets before they reach Git. Zero dependencies."
 readme = "README.md"
